@@ -80,7 +80,7 @@
   <p>The Vaultix Gate EU cell runs entirely on AWS <code>eu-west-1</code> (Ireland). European personal data is stored and processed in the EU. Regional cells are designed so that each market's data remains in its own jurisdiction. Biometric templates are stored separately from personal metadata and are encrypted at rest under dedicated per-tenant keys revocable by the customer.</p>
 
   <h2>5. Retention</h2>
-  <p>Retention is configured per customer. Evidence objects are retained in write-once storage for a configurable period of 90 days to 10 years; encrypted capture frames are deleted after 91 days; other data follows the retention policy agreed with each customer. Upon termination or key revocation, biometric templates become cryptographically unrecoverable.</p>
+  <p>Retention is configured per customer. Evidence objects are retained in write-once storage for a configurable period of 90 days to 10 years; encrypted capture frames are retained for up to 91 days for human review and then automatically deleted; other data follows the retention policy agreed with each customer. Upon termination or key revocation, biometric templates become cryptographically unrecoverable.</p>
 
   <h2>6. Subprocessors and transfers</h2>
   <p>We rely on Amazon Web Services (AWS) as our infrastructure subprocessors. Where personal data is transferred outside the EU/EEA, we use appropriate safeguards (Standard Contractual Clauses or equivalent mechanisms). The current subprocessor list is available to customers under the Data Processing Agreement.</p>
