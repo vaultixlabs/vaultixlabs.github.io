@@ -27,7 +27,7 @@
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230E1526'/><path d='M28 72 V40 L50 26 L72 40 V72' stroke='%23C9A227' stroke-width='8' fill='none' stroke-linecap='round' stroke-linejoin='round'/><rect x='45' y='54' width='10' height='18' rx='2' fill='%23C9A227'/></svg>">
   <link rel="stylesheet" href="../assets/css/site.css?v=12">
   <!-- Google Analytics -->
-  <script src="../assets/js/google-analytics.js"></script>
+  <script src="../assets/js/google-analytics.js" defer></script>
 </head>
 <body>
 
@@ -42,7 +42,7 @@
       <a href="/#how">How it works</a>
       <a href="/#features">Platform</a>
       <a href="/#why">Why Vaultix</a>
-      <a href="mailto:hello@vaultixlabs.com?subject=Pricing%20inquiry">Plans</a>
+      <a href="/#pricing">Pricing</a>
       <a href="/#developers">Developers</a>
       <a href="/#security">Security</a>
       <a href="/#faq">FAQ</a>
@@ -59,10 +59,10 @@
     <div class="contact-info">
       <div class="eyebrow">Contact</div>
       <h2>Let's talk about <span class="serif">your onboarding</span>.</h2>
-      <p>Whether you're evaluating Vaultix Gate for a pilot program, need API documentation, or want a pricing proposal for your verification volume — write to us and we'll get back to you.</p>
+      <p>Whether you're evaluating Vaultix Gate for a pilot program, need API documentation, or want a pricing proposal for your verification volume. Write to us and we'll get back to you.</p>
       <a class="mail-big" href="mailto:hello@vaultixlabs.com">hello@vaultixlabs.com</a>
       <ul>
-        <li>Pilot programs — banks, neobanks and fintechs in the EU</li>
+        <li>Pilot programs for banks, neobanks and fintechs in the EU</li>
         <li>API &amp; integration documentation for engineering teams</li>
         <li>Plan proposals scoped to your monthly verification volume</li>
         <li>Security reviews and compliance questions</li>
@@ -109,7 +109,7 @@
 
 <footer>
   <div class="container foot-inner">
-    <span>© 2026 <b>Vaultix Labs</b> — Identity verification infrastructure</span>
+    <span>© 2026 <b>Vaultix Labs</b> · Identity verification infrastructure</span>
     <div class="foot-links">
       <a href="/privacy/">Privacy</a>
       <a href="/terms/">Terms</a>
@@ -150,9 +150,9 @@
         'Name: ' + f.name.value + '\n' +
         'Company: ' + f.company.value + '\n' +
         'Email: ' + f.email.value + '\n' +
-        'Expected monthly verifications: ' + (f.volume.value || '—') + '\n\n' +
+        'Expected monthly verifications: ' + (f.volume.value || 'n/a') + '\n\n' +
         f.message.value;
-      var subject = 'Vaultix Gate inquiry — ' + f.company.value;
+      var subject = 'Vaultix Gate inquiry: ' + f.company.value;
       window.location.href = 'mailto:hello@vaultixlabs.com?subject=' +
         encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
       status.textContent = 'Opening your email client…';
