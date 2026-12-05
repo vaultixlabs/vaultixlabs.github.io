@@ -40,10 +40,12 @@
   function injectStyles() {
     var css = ''
       + '#vx-consent{position:fixed;left:0;right:0;bottom:0;z-index:9999;'
-      + 'background:#111;color:#eee;font:14px/1.5 system-ui,-apple-system,sans-serif;'
-      + 'padding:14px 20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;'
-      + 'justify-content:center;box-shadow:0 -2px 12px rgba(0,0,0,.35)}'
-      + '#vx-consent p{margin:0;max-width:60ch;flex:1 1 320px}'
+      + 'background:#111;color:#eee;font:14px/1.5 system-ui,-apple-system,sans-serif;padding:16px 0;'
+      + 'box-shadow:0 -2px 12px rgba(0,0,0,.35)}'
+      + '#vx-consent .vx-inner{max-width:1160px;margin:0 auto;padding:0 28px;width:100%;box-sizing:border-box;'
+      + 'display:flex;flex-wrap:wrap;gap:12px;align-items:center}'
+      + '@media(max-width:640px){#vx-consent .vx-inner{padding:0 18px}}'
+      + '#vx-consent p{margin:0;flex:1 1 320px}'
       + '#vx-consent a{color:#d4af6a}'
       + '#vx-consent .vx-btn{border:0;border-radius:6px;padding:8px 16px;font:inherit;'
       + 'cursor:pointer;font-weight:600}#vx-consent .vx-accept{background:#d4af6a;color:#111}'
@@ -57,10 +59,13 @@
 
   function injectBanner() {
     var privacyHref = isEs ? '/es/privacy/' : '/privacy/';
-    var privacyLabel = isEs ? 'Política de Privacidad' : 'Privacy Policy';
-    var text = isEs
-      ? 'Usamos Google Analytics para entender cómo se usa este sitio. Solo instala cookies si aceptas.'
-      : 'We use Google Analytics to understand how this site is used. It sets cookies only if you accept.';
+    var privacyLabel = isEs ? 'política de privacidad' : 'privacy policy';
+    var pre = isEs
+      ? 'Usamos cookies para mejorar tu experiencia de navegación y analizar el tráfico de nuestro sitio web. Al hacer clic en Aceptar, aceptas el uso de las cookies según los términos descritos en nuestra '
+      : 'We use cookies to enhance your browsing experience and analyze our website traffic. By clicking "Accept", you consent to our use of cookies in accordance with the terms described in our ';
+    var post = isEs
+      ? ' Si no deseas aceptarlas, puedes hacer opt out haciendo clic en el botón Rechazar.'
+      : ' If you do not wish to accept, you can opt out by clicking "Opt out".';
 
     var banner = document.createElement('div');
     banner.id = 'vx-consent';
@@ -68,11 +73,12 @@
     banner.setAttribute('aria-label', isEs ? 'Preferencias de cookies' : 'Cookie preferences');
 
     var p = document.createElement('p');
-    p.textContent = text + ' ';
+    p.textContent = pre;
     var a = document.createElement('a');
     a.href = privacyHref;
     a.textContent = privacyLabel;
     p.appendChild(a);
+    p.appendChild(document.createTextNode('.' + post));
 
     var accept = document.createElement('button');
     accept.className = 'vx-btn vx-accept';
@@ -81,12 +87,15 @@
 
     var decline = document.createElement('button');
     decline.className = 'vx-btn vx-decline';
-    decline.textContent = isEs ? 'Rechazar' : 'Decline';
+    decline.textContent = isEs ? 'Rechazar' : 'Opt out';
     decline.addEventListener('click', function () { setConsent('denied'); });
 
-    banner.appendChild(p);
-    banner.appendChild(accept);
-    banner.appendChild(decline);
+    var inner = document.createElement('div');
+    inner.className = 'vx-inner';
+    inner.appendChild(p);
+    inner.appendChild(accept);
+    inner.appendChild(decline);
+    banner.appendChild(inner);
     document.body.appendChild(banner);
   }
 
