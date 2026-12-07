@@ -19,7 +19,7 @@
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230E1526'/><path d='M28 72 V40 L50 26 L72 40 V72' stroke='%23C9A227' stroke-width='8' fill='none' stroke-linecap='round' stroke-linejoin='round'/><rect x='45' y='54' width='10' height='18' rx='2' fill='%23C9A227'/></svg>">
   <link rel="stylesheet" href="../../assets/css/site.css?v=12">
   <!-- Google Analytics -->
-  <script src="../../assets/js/google-analytics.js"></script>
+  <script src="../../assets/js/google-analytics.js" defer></script>
 </head>
 <body>
 
@@ -58,12 +58,12 @@
 
   <h2>2. Datos que procesamos</h2>
   <h3>2.1 A través de este sitio web</h3>
-  <p>Utilizamos Google Analytics para recopilar información anónima sobre cómo los visitantes usan el sitio, como vistas de página, tipos de navegador y ubicación geográfica. Esta información se agrega y anonimiza y se utiliza únicamente para mejorar el rendimiento de nuestro sitio web y la experiencia del usuario. Google Analytics puede configurar cookies en tu navegador; puedes desactivar las cookies en cualquier momento a través de la configuración de tu navegador. Google LLC actúa como subencargado para los datos de visitantes del sitio web según los Términos de Servicio de Google Analytics. Para más información sobre cómo Google procesa los datos, consulta la <a href="https://policies.google.com/privacy">Política de Privacidad de Google</a> y los <a href="https://marketingplatform.google.com/about/analytics/terms/us/">Términos de Servicio de Google Analytics</a>.</p>
+  <p>Utilizamos Google Analytics para medir cómo los visitantes usan el sitio, como vistas de página, tipos de navegador y ubicación geográfica aproximada. Google Analytics solo se carga después de que aceptes nuestro banner de cookies; si lo rechazas, nunca se ejecuta y no se instalan cookies de analítica. Los datos que recopila están seudonimizados (agregados con identificadores de cliente persistentes, no completamente anonimizados) y se utilizan únicamente para mejorar el rendimiento de nuestro sitio web y la experiencia del usuario. Google LLC actúa como subencargado para los datos de visitantes del sitio web según los Términos de Servicio de Google Analytics. Para más información sobre cómo Google procesa los datos, consulta la <a href="https://policies.google.com/privacy">Política de Privacidad de Google</a> y los <a href="https://marketingplatform.google.com/about/analytics/terms/us/">Términos de Servicio de Google Analytics</a>. Puedes cambiar tu decisión en cualquier momento desde el enlace "Configuración de cookies" del pie de página.</p>
   <h3>2.2 A través del servicio Vaultix Gate</h3>
   <p>Cuando un cliente integra Vaultix Gate, procesamos en su nombre:</p>
   <ul>
     <li><strong>Metadatos de cuenta/identidad</strong> proporcionados por el cliente (referencia de usuario, tipo de documento, país del documento).</li>
-    <li><strong>Datos biométricos</strong>: imágenes faciales y embeddings faciales usados para detección de vida y coincidencia 1:1. Las plantillas biométricas son datos de categoría especial bajo el artículo 9 del GDPR y se procesan únicamente con el consentimiento explícito registrado antes de la captura.</li>
+    <li><strong>Datos biométricos</strong>: imágenes faciales y embeddings faciales usados para prueba de vida y coincidencia 1:1. Las plantillas biométricas son datos de categoría especial bajo el artículo 9 del GDPR y se procesan únicamente con el consentimiento explícito registrado antes de la captura.</li>
     <li><strong>Señales de dispositivo y red</strong> usadas para el puntaje de riesgo (señales de dispositivo y entorno como indicadores de automatización, detección de cámara virtual y coherencia de zona horaria/geolocalización).</li>
     <li><strong>Eventos de verificación</strong>: puntajes, decisiones, marcas de tiempo y registros de evidencia.</li>
   </ul>
@@ -78,7 +78,7 @@
   </ul>
 
   <h2>4. Dónde se almacenan los datos</h2>
-  <p>La celda de la UE de Vaultix Gate opera íntegramente en AWS <code>eu-west-1</code> (Irlanda). Los datos personales europeos se almacenan y procesan en la UE. Las celdas regionales están diseñadas para que los datos de cada mercado permanezcan en su propia jurisdicción. Las plantillas biométricas se almacenan separadas de los metadatos personales y cifradas en reposo bajo claves dedicadas por inquilino revocables por el cliente.</p>
+  <p>La celda de la UE de Vaultix Gate opera en AWS <code>eu-west-1</code> (Irlanda). Los datos de los clientes se almacenan y procesan en la UE. TLS termina en ubicaciones edge globales de CloudFront, que inspeccionan y reenvían el tráfico transitoriamente sin persistir las cargas útiles de las solicitudes; todo el almacenamiento y procesamiento de la aplicación ocurre en <code>eu-west-1</code>. Las celdas regionales están diseñadas para que los datos de cada mercado permanezcan en su propia jurisdicción. Las plantillas biométricas se almacenan separadas de los metadatos personales y cifradas en reposo bajo claves dedicadas por inquilino revocables por el cliente.</p>
 
   <h2>5. Retención</h2>
   <p>La retención se configura por cliente. Los objetos de evidencia se conservan en almacenamiento de escritura única durante un periodo configurable de 90 días a 10 años; los fotogramas de captura cifrados se conservan hasta 91 días para revisión humana y luego se eliminan automáticamente; los demás datos siguen la política de retención acordada con cada cliente. Al finalizar el servicio o revocar las claves, las plantillas biométricas se vuelven criptográficamente irrecuperables.</p>
@@ -101,7 +101,7 @@
 
 <footer>
   <div class="container foot-inner">
-    <span>© 2026 <b>Vaultix Labs</b> — Infraestructura de verificación de identidad</span>
+    <span>© 2026 <b>Vaultix Labs</b> · Infraestructura de verificación de identidad</span>
     <div class="foot-links">
       <a href="/es/privacy/">Privacidad</a>
       <a href="/es/terms/">Términos</a>
